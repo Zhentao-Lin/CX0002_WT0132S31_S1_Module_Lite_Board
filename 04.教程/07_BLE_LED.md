@@ -2,7 +2,7 @@
 
 **示例工程**：[`03.Sketch/07_BLE_LED`](../03.Sketch/07_BLE_LED)
 
-自定义 GATT：写 `led_on` / `led_off` 控制 GPIO38；读/notify 状态。
+自定义 GATT：写 `led_on` / `led_off` 控制 GPIO18；读/notify 状态。
 
 > [00_开发环境.md](00_开发环境.md)。
 
@@ -18,7 +18,7 @@
 |----|-----|
 | 名 | `S31-BLE-LED` |
 | 命令 | `led_on` / `led_off`（ASCII） |
-| LED | GPIO38 高有效 |
+| LED | GPIO18 高有效 |
 
 ## 工程配置
 

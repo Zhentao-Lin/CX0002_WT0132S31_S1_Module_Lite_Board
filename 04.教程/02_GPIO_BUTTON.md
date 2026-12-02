@@ -2,7 +2,7 @@
 
 **示例工程**：[`03.Sketch/02_GPIO_BUTTON`](../03.Sketch/02_GPIO_BUTTON)
 
-BOOT 键（GPIO61）下降沿中断 + 队列 + 任务内 5 ms 消抖，翻转 LED（GPIO38）。
+BOOT 键（GPIO61）下降沿中断 + 队列 + 任务内 5 ms 消抖，翻转 LED（GPIO18）。
 
 > [00_开发环境.md](00_开发环境.md)。无串口输出。
 
@@ -14,7 +14,7 @@ BOOT 键（GPIO61）下降沿中断 + 队列 + 任务内 5 ms 消抖，翻转 LE
 
 ## 用到的硬件
 
-- BOOT（GPIO61）、LED（GPIO38）。
+- BOOT（GPIO61）、LED（GPIO18）。
 
 ## 工程配置
 

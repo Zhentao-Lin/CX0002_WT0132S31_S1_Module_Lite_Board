@@ -7,7 +7,7 @@
 /*
  * Section 07: BLE controls the on-board LED (custom GATT service, native ESP32-S31 Bluetooth)
  * [Key points] A custom service with one characteristic that is READ + WRITE + NOTIFY:
- *              writing led_on lights GPIO38, writing led_off clears it, a read returns the current
+ *              writing led_on lights GPIO18, writing led_off clears it, a read returns the current
  *              state and a notification reports every change.
  *              The BLE host and controller both run on-chip on the ESP32-S31 (no esp_hosted,
  *              no on-board ESP32-C6, as the dual-chip P4 build used).
@@ -33,7 +33,7 @@
 static const char *TAG = "ble_led";
 
 #define DEVICE_NAME         "S31-BLE-LED"
-#define LED_GPIO            38      /* On-board LED, active high */
+#define LED_GPIO            18      /* On-board LED, active high */
 
 static const ble_uuid16_t s_led_svc_uuid = BLE_UUID16_INIT(0xFFE0);
 static const ble_uuid16_t s_led_chr_uuid = BLE_UUID16_INIT(0xFFE1);

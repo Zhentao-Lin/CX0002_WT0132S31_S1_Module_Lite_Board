@@ -11,7 +11,7 @@
  * Note: sections 01-03 deliberately use no serial output, because the on-board USB serial port
  *       is only introduced in section 04; every effect here is observed on the LED itself.
  * Based on the official example esp-idf examples/peripherals/gpio (button part),
- * adapted to this board's BOOT key on GPIO61 and LED on GPIO38.
+ * adapted to this board's BOOT key on GPIO61 and LED on GPIO18.
  */
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -21,7 +21,7 @@
 #include "driver/gpio.h"
 
 #define BUTTON_GPIO         CONFIG_BUTTON_GPIO     // BOOT key, default GPIO61 (menuconfig -> Example Configuration)
-#define LED_GPIO            CONFIG_LED_GPIO        // On-board LED, default GPIO38
+#define LED_GPIO            CONFIG_LED_GPIO        // On-board LED, default GPIO18
 #define BUTTON_DEBOUNCE_MS  5                      // Software debounce window for the key, in milliseconds
 
 static QueueHandle_t s_press_queue;          // Carries press events from the ISR to app_main()

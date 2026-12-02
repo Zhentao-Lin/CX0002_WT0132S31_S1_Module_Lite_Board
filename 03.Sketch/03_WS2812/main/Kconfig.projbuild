@@ -5,11 +5,11 @@ menu "Example Configuration"
     config WS2812_GPIO
         int "WS2812 data line GPIO number"
         range ENV_GPIO_RANGE_MIN ENV_GPIO_OUT_RANGE_MAX
-        default 39
+        default 35
         help
-            GPIO number (e.g. GPIO_NUM_39) the on-board WS2812 data line is connected to.
+            GPIO number (e.g. GPIO_NUM_35) the on-board WS2812 data line is connected to.
 
-            Default is 39, the WS2812 data pin of the CX-ESP32-S31 board.
+            Default is 35, the WS2812 data pin of the CX0002 WT0132S31-S1 board.
             Change it via 'idf.py menuconfig' if the LED chain is wired elsewhere.
 
     config WS2812_LED_NUM
@@ -20,7 +20,7 @@ menu "Example Configuration"
             Number of addressable RGB LEDs driven through the data line, i.e. the
             number of pixels the driver keeps a buffer for (valid indices 0..N-1).
 
-            Default is 1: the CX-ESP32-S31 board carries a single on-board WS2812.
+            Default is 1: the CX0002 WT0132S31-S1 board carries a single on-board WS2812.
             Set it to the length of your strip when an external chain is wired.
 
     config WS2812_BRIGHTNESS

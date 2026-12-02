@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>02 · GPIO 输入 - BOOT 按键 — CX0001 教程</title>
+  <title>02 · GPIO 输入 - BOOT 按键 — CX0002 教程</title>
   <meta name="theme-color" content="#171b26">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -13,7 +13,7 @@
     <div class="nav-prev"><a class="nav-pill" href="01_GPIO_LED.html">← 01 · GPIO LED</a></div>
     <div class="nav-center">
       <a class="nav-pill nav-pill-primary" href="index.html">教程目录</a>
-      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board">仓库说明</a>
+      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board">仓库说明</a>
     </div>
     <div class="nav-next"><a class="nav-pill" href="03_WS2812.html">03 · WS2812 →</a></div>
   </div>
@@ -21,8 +21,8 @@
 <main class="content">
 <article class="prose">
 <h1>02 · GPIO 输入 - BOOT 按键</h1>
-<p><strong>示例工程</strong>：<a href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board/tree/main/03.Sketch/02_GPIO_BUTTON"><code>03.Sketch/02_GPIO_BUTTON</code></a></p>
-<p>BOOT 键（GPIO61）下降沿中断 + 队列 + 任务内 5 ms 消抖，翻转 LED（GPIO38）。</p>
+<p><strong>示例工程</strong>：<a href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board/tree/main/03.Sketch/02_GPIO_BUTTON"><code>03.Sketch/02_GPIO_BUTTON</code></a></p>
+<p>BOOT 键（GPIO61）下降沿中断 + 队列 + 任务内 5 ms 消抖，翻转 LED（GPIO18）。</p>
 <blockquote>
 <p><a href="00_开发环境.html">00_开发环境.md</a>。无串口输出。</p>
 </blockquote>
@@ -34,7 +34,7 @@
 </ul>
 <h2>用到的硬件</h2>
 <ul>
-<li>BOOT（GPIO61）、LED（GPIO38）。</li>
+<li>BOOT（GPIO61）、LED（GPIO18）。</li>
 </ul>
 <h2>工程配置</h2>
 <ol>
@@ -53,7 +53,7 @@ idf.py --preview -p &lt;COM口&gt; flash
 <li>长按不连发。</li>
 </ul>
 <h2>代码逐段讲解</h2>
-<p>源码：<a href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board/blob/main/03.Sketch/02_GPIO_BUTTON/main/gpio_button_main.c"><code>main/gpio_button_main.c</code></a>。</p>
+<p>源码：<a href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board/blob/main/03.Sketch/02_GPIO_BUTTON/main/gpio_button_main.c"><code>main/gpio_button_main.c</code></a>。</p>
 <p>本章在 01 章 GPIO 输出的基础上，加入 <strong>输入、中断、FreeRTOS 队列、任务内消抖</strong>。核心原则：<strong>ISR 里只做最短路径通知，凡需要延时的逻辑放到任务里</strong>。</p>
 <h3>1. 全局变量</h3>
 <pre><code class="language-c">static QueueHandle_t s_press_queue;
@@ -156,11 +156,11 @@ gpio_set_level(LED_GPIO, s_led_level);
     <div class="nav-prev"><a class="nav-pill" href="01_GPIO_LED.html">← 01 · GPIO LED</a></div>
     <div class="nav-center">
       <a class="nav-pill nav-pill-primary" href="index.html">教程目录</a>
-      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board">仓库说明</a>
+      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board">仓库说明</a>
     </div>
     <div class="nav-next"><a class="nav-pill" href="03_WS2812.html">03 · WS2812 →</a></div>
   </div>
 </nav>
-<footer class="page-foot">CX0001 ESP32-S31 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
+<footer class="page-foot">CX0002 WT0132S31-S1 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
 </body>
 </html>

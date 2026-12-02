@@ -3,7 +3,7 @@
  *
  * SPDX-License-Identifier: Unlicense OR CC0-1.0
  *
- * 03 WS2812 colour LED (on-board WS2812, GPIO39)
+ * 03 WS2812 colour LED (on-board WS2812, GPIO35)
  * [Key points] Addressable RGB LED, RMT backend, GRB byte order, per-channel 0-255 scale.
  * [What you will see] Red -> green -> blue -> white -> off, 300 ms per colour,
  *                     brightness 50 (0-255 scale), looping forever.
@@ -17,7 +17,7 @@
 #include "esp_err.h"
 #include "led_strip.h"
 
-#define WS2812_GPIO        CONFIG_WS2812_GPIO        // Data line pin, default GPIO39
+#define WS2812_GPIO        CONFIG_WS2812_GPIO        // Data line pin, default GPIO35
 #define WS2812_LED_NUM     CONFIG_WS2812_LED_NUM     // LEDs in the chain, default 1
 #define WS2812_BRIGHTNESS  CONFIG_WS2812_BRIGHTNESS  // 0-255 scale, default 50
 #define STEP_MS            CONFIG_WS2812_STEP_MS     // Colour dwell time, default 300 ms

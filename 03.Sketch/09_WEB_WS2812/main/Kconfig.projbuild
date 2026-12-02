@@ -28,9 +28,9 @@ menu "WS2812 web example"
 
     config EXAMPLE_WS2812_GPIO
         int "WS2812 data GPIO"
-        default 39
+        default 35
         help
-            GPIO number connected to the WS2812 DIN pin.
+            GPIO number connected to the WS2812 DIN pin (CX0002 board default GPIO35).
 
     config EXAMPLE_WS2812_BRIGHTNESS
         int "WS2812 brightness (0-255)"

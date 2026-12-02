@@ -5,11 +5,11 @@ menu "Example Configuration"
     config BLINK_GPIO
         int "Blink GPIO number"
         range ENV_GPIO_RANGE_MIN ENV_GPIO_OUT_RANGE_MAX
-        default 38
+        default 18
         help
-            GPIO number (e.g. GPIO_NUM_38) to which the LED is connected.
+            GPIO number (e.g. GPIO_NUM_18) to which the LED is connected.
 
-            Default is 38, the on-board LED of the CX-ESP32-S31 board.
+            Default is 18, the on-board LED of the CX0002 WT0132S31-S1 board.
             Change it via 'idf.py menuconfig' if the LED is wired elsewhere.
 
     config BLINK_DELAY_MS

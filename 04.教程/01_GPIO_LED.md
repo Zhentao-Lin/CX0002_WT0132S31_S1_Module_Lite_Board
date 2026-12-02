@@ -2,7 +2,7 @@
 
 **示例工程**：[`03.Sketch/01_GPIO_LED`](../03.Sketch/01_GPIO_LED)
 
-用 ESP-IDF GPIO 驱动板载 LED（GPIO38）闪烁。
+用 ESP-IDF GPIO 驱动板载 LED（GPIO18）闪烁。
 
 > 先读 [00_开发环境.md](00_开发环境.md)。01～03 **无串口输出**，只看 LED。
 
@@ -13,7 +13,7 @@
 
 ## 用到的硬件
 
-- 板载 LED（GPIO38，高电平亮）。
+- 板载 LED（GPIO18，高电平亮）。
 
 ## 工程配置
 
@@ -107,11 +107,11 @@ while (1) {
 
 ### 4. 与官方 `gpio` 例程的差异
 
-改编自 `examples/peripherals/gpio` 的 blink：**删除日志**，只保留 GPIO 三步 + 循环；LED 引脚改为本板 **GPIO38**。
+改编自 `examples/peripherals/gpio` 的 blink：**删除日志**，只保留 GPIO 三步 + 循环；LED 引脚改为本板 **GPIO18**。
 
 ## 常见问题
 
-- LED 不亮：确认 GPIO38、烧录成功、按 RST。
+- LED 不亮：确认 GPIO18、烧录成功、按 RST。
 - 命令须带 `--preview`；路径勿含中文。
 
 **下一章**：[02_GPIO_BUTTON.md](02_GPIO_BUTTON.md)

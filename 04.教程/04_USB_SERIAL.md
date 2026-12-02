@@ -14,7 +14,7 @@
 
 ## 用到的硬件
 
-- USB-Serial-JTAG、LED GPIO38。
+- USB-Serial-JTAG、LED GPIO18。
 
 ## 工程配置
 

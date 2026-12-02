@@ -12,9 +12,9 @@ from markdown.extensions.tables import TableExtension
 
 ROOT = Path(__file__).resolve().parent
 REPO_ROOT = ROOT.parent
-GITHUB_REPO_URL = "https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board"
-PINOUT_SRC = REPO_ROOT / "06.Picture" / "Pinout_CX0001.png"
-PINOUT_ASSET = ROOT / "assets" / "Pinout_CX0001.png"
+GITHUB_REPO_URL = "https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board"
+PINOUT_SRC = REPO_ROOT / "06.Picture" / "Pinout_CX0002.png"
+PINOUT_ASSET = ROOT / "assets" / "Pinout_CX0002.png"
 
 CHAPTERS: list[tuple[str, str]] = [
     ("00_开发环境.md", "00 · 开发环境"),
@@ -102,7 +102,7 @@ def wrap_page(title: str, body: str, prev: tuple[str, str] | None, nxt: tuple[st
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{safe_title} — CX0001 教程</title>
+  <title>{safe_title} — CX0002 教程</title>
   <meta name="theme-color" content="#171b26">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -114,7 +114,7 @@ def wrap_page(title: str, body: str, prev: tuple[str, str] | None, nxt: tuple[st
 </article>
 </main>
 {nav}
-<footer class="page-foot">CX0001 ESP32-S31 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
+<footer class="page-foot">CX0002 WT0132S31-S1 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
 </body>
 </html>
 """
@@ -156,12 +156,12 @@ def build_index() -> None:
         )
 
     body = f"""<div class="index-hero">
-<h1>CX0001 ESP32-S31 开发教程</h1>
+<h1>CX0002 WT0132S31-S1 开发教程</h1>
 <p>ESP-IDF <strong>v6.1.0</strong> · 目标芯片 <strong>esp32s31</strong>（<code>idf.py --preview</code>）</p>
 </div>
 <figure class="board-figure">
-<img src="assets/Pinout_CX0001.png" alt="CX0001 板卡引脚图" width="960" loading="lazy">
-<figcaption>引脚与外设对照 · 仓库原图见 <a href="{GITHUB_REPO_URL}/blob/main/06.Picture/Pinout_CX0001.png">Pinout_CX0001.png</a></figcaption>
+<img src="assets/Pinout_CX0002.png" alt="CX0002 板卡引脚图" width="960" loading="lazy">
+<figcaption>引脚与外设对照 · 仓库原图见 <a href="{GITHUB_REPO_URL}/blob/main/06.Picture/Pinout_CX0002.png">Pinout_CX0002.png</a></figcaption>
 </figure>
 <h2>学习顺序</h2>
 <table>
@@ -174,9 +174,9 @@ def build_index() -> None:
 <table>
 <thead><tr><th>项目</th><th>值</th></tr></thead>
 <tbody>
-<tr><td>板载 LED</td><td>GPIO38（高有效）</td></tr>
+<tr><td>板载 LED</td><td>GPIO18（高有效）</td></tr>
 <tr><td>BOOT 键</td><td>GPIO61（低有效）</td></tr>
-<tr><td>WS2812</td><td>GPIO39（GRB）</td></tr>
+<tr><td>WS2812</td><td>GPIO35（GRB）</td></tr>
 <tr><td>烧录/调试</td><td>USB-Serial-JTAG</td></tr>
 <tr><td>Flash / PSRAM</td><td>16MB / 16MB</td></tr>
 </tbody>
@@ -192,7 +192,7 @@ def build_index() -> None:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>教程目录 — CX0001</title>
+  <title>教程目录 — CX0002</title>
   <meta name="theme-color" content="#171b26">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -204,7 +204,7 @@ def build_index() -> None:
 </article>
 </main>
 {nav}
-<footer class="page-foot">CX0001 ESP32-S31 · ESP-IDF v6.1.0 教程</footer>
+<footer class="page-foot">CX0002 WT0132S31-S1 · ESP-IDF v6.1.0 教程</footer>
 </body>
 </html>"""
     (ROOT / "index.html").write_text(page, encoding="utf-8")

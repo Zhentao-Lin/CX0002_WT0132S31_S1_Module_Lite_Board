@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>01 · GPIO 输出 - 板载 LED 闪烁 — CX0001 教程</title>
+  <title>01 · GPIO 输出 - 板载 LED 闪烁 — CX0002 教程</title>
   <meta name="theme-color" content="#171b26">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -13,7 +13,7 @@
     <div class="nav-prev"><a class="nav-pill" href="00_开发环境.html">← 00 · 开发环境</a></div>
     <div class="nav-center">
       <a class="nav-pill nav-pill-primary" href="index.html">教程目录</a>
-      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board">仓库说明</a>
+      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board">仓库说明</a>
     </div>
     <div class="nav-next"><a class="nav-pill" href="02_GPIO_BUTTON.html">02 · GPIO 按键 →</a></div>
   </div>
@@ -21,8 +21,8 @@
 <main class="content">
 <article class="prose">
 <h1>01 · GPIO 输出 - 板载 LED 闪烁</h1>
-<p><strong>示例工程</strong>：<a href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board/tree/main/03.Sketch/01_GPIO_LED"><code>03.Sketch/01_GPIO_LED</code></a></p>
-<p>用 ESP-IDF GPIO 驱动板载 LED（GPIO38）闪烁。</p>
+<p><strong>示例工程</strong>：<a href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board/tree/main/03.Sketch/01_GPIO_LED"><code>03.Sketch/01_GPIO_LED</code></a></p>
+<p>用 ESP-IDF GPIO 驱动板载 LED（GPIO18）闪烁。</p>
 <blockquote>
 <p>先读 <a href="00_开发环境.html">00_开发环境.md</a>。01～03 <strong>无串口输出</strong>，只看 LED。</p>
 </blockquote>
@@ -33,7 +33,7 @@
 </ul>
 <h2>用到的硬件</h2>
 <ul>
-<li>板载 LED（GPIO38，高电平亮）。</li>
+<li>板载 LED（GPIO18，高电平亮）。</li>
 </ul>
 <h2>工程配置</h2>
 <ol>
@@ -52,7 +52,7 @@ idf.py --preview -p &lt;COM口&gt; flash
 <h2>编程效果</h2>
 <p>LED 每 <strong>0.3 s</strong> 亮灭一次；无串口日志。</p>
 <h2>代码逐段讲解</h2>
-<p>源码主文件：<a href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board/blob/main/03.Sketch/01_GPIO_LED/main/gpio_led_main.c"><code>main/gpio_led_main.c</code></a>。工程里还有 <code>main/Kconfig.projbuild</code>（生成 <code>CONFIG_BLINK_GPIO</code> / <code>CONFIG_BLINK_DELAY_MS</code>）、<code>main/CMakeLists.txt</code>（把 <code>gpio_led_main.c</code> 编进 <code>main</code> 组件）。</p>
+<p>源码主文件：<a href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board/blob/main/03.Sketch/01_GPIO_LED/main/gpio_led_main.c"><code>main/gpio_led_main.c</code></a>。工程里还有 <code>main/Kconfig.projbuild</code>（生成 <code>CONFIG_BLINK_GPIO</code> / <code>CONFIG_BLINK_DELAY_MS</code>）、<code>main/CMakeLists.txt</code>（把 <code>gpio_led_main.c</code> 编进 <code>main</code> 组件）。</p>
 <h3>1. 文件头与包含关系</h3>
 <pre><code class="language-c">#include &quot;freertos/FreeRTOS.h&quot;
 #include &quot;freertos/task.h&quot;
@@ -112,10 +112,10 @@ idf.py --preview -p &lt;COM口&gt; flash
 </table>
 <p><code>while (1)</code> 不会把 CPU 占满：延时期间调度器会运行 <strong>IDLE</strong> 与其它任务。本章未使用 <code>ESP_LOGx</code>，因此串口无任何输出（04 章才正式用 USB 控制台）。</p>
 <h3>4. 与官方 <code>gpio</code> 例程的差异</h3>
-<p>改编自 <code>examples/peripherals/gpio</code> 的 blink：<strong>删除日志</strong>，只保留 GPIO 三步 + 循环；LED 引脚改为本板 <strong>GPIO38</strong>。</p>
+<p>改编自 <code>examples/peripherals/gpio</code> 的 blink：<strong>删除日志</strong>，只保留 GPIO 三步 + 循环；LED 引脚改为本板 <strong>GPIO18</strong>。</p>
 <h2>常见问题</h2>
 <ul>
-<li>LED 不亮：确认 GPIO38、烧录成功、按 RST。</li>
+<li>LED 不亮：确认 GPIO18、烧录成功、按 RST。</li>
 <li>命令须带 <code>--preview</code>；路径勿含中文。</li>
 </ul>
 <p><strong>下一章</strong>：<a href="02_GPIO_BUTTON.html">02_GPIO_BUTTON.md</a></p>
@@ -126,11 +126,11 @@ idf.py --preview -p &lt;COM口&gt; flash
     <div class="nav-prev"><a class="nav-pill" href="00_开发环境.html">← 00 · 开发环境</a></div>
     <div class="nav-center">
       <a class="nav-pill nav-pill-primary" href="index.html">教程目录</a>
-      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board">仓库说明</a>
+      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board">仓库说明</a>
     </div>
     <div class="nav-next"><a class="nav-pill" href="02_GPIO_BUTTON.html">02 · GPIO 按键 →</a></div>
   </div>
 </nav>
-<footer class="page-foot">CX0001 ESP32-S31 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
+<footer class="page-foot">CX0002 WT0132S31-S1 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
 </body>
 </html>

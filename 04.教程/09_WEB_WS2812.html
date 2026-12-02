@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>09 · 网页控制 WS2812 — CX0001 教程</title>
+  <title>09 · 网页控制 WS2812 — CX0002 教程</title>
   <meta name="theme-color" content="#171b26">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -13,7 +13,7 @@
     <div class="nav-prev"><a class="nav-pill" href="08_WIFI_SOCKET.html">← 08 · Wi-Fi Socket</a></div>
     <div class="nav-center">
       <a class="nav-pill nav-pill-primary" href="index.html">教程目录</a>
-      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board">仓库说明</a>
+      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board">仓库说明</a>
     </div>
     <div class="nav-next"><span class="sep">—</span></div>
   </div>
@@ -21,8 +21,8 @@
 <main class="content">
 <article class="prose">
 <h1>09 · 网页控制 WS2812</h1>
-<p><strong>示例工程</strong>：<a href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board/tree/main/03.Sketch/09_WEB_WS2812"><code>03.Sketch/09_WEB_WS2812</code></a></p>
-<p>Wi-Fi STA + <code>esp_http_server</code>：浏览器 <code>http://&lt;板子IP&gt;</code> 控颜色与亮度（GPIO39 WS2812）。</p>
+<p><strong>示例工程</strong>：<a href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board/tree/main/03.Sketch/09_WEB_WS2812"><code>03.Sketch/09_WEB_WS2812</code></a></p>
+<p>Wi-Fi STA + <code>esp_http_server</code>：浏览器 <code>http://&lt;板子IP&gt;</code> 控颜色与亮度（GPIO35 WS2812）。</p>
 <blockquote>
 <p><a href="00_开发环境.html">00_开发环境.md</a>。</p>
 </blockquote>
@@ -34,7 +34,7 @@
 </ul>
 <h2>用到的硬件</h2>
 <ul>
-<li>WS2812（GPIO39）、2.4G 路由器、手机/PC 浏览器。</li>
+<li>WS2812（GPIO35）、2.4G 路由器、手机/PC 浏览器。</li>
 </ul>
 <h2>工程配置</h2>
 <ol>
@@ -88,7 +88,7 @@ I (o) ws2812_web: Web server ready on port 80
 I (o) ws2812_web: ctrl -&gt; color=red brightness=50
 </code></pre>
 <h2>代码逐段讲解</h2>
-<p>源码：<a href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board/blob/main/03.Sketch/09_WEB_WS2812/main/web_ws2812_main.c"><code>main/web_ws2812_main.c</code></a>。</p>
+<p>源码：<a href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board/blob/main/03.Sketch/09_WEB_WS2812/main/web_ws2812_main.c"><code>main/web_ws2812_main.c</code></a>。</p>
 <h3>1. <code>apply_state</code> / <code>color_from_name</code></h3>
 <p><code>switch(s_color)</code> 只点亮对应通道为 <code>s_brightness</code>。<code>color_from_name</code> 用 <code>strcasecmp</code> 识别 red/green/blue/off。</p>
 <h3>2. <code>INDEX_HTML</code> 与前端逻辑</h3>
@@ -114,11 +114,11 @@ I (o) ws2812_web: ctrl -&gt; color=red brightness=50
     <div class="nav-prev"><a class="nav-pill" href="08_WIFI_SOCKET.html">← 08 · Wi-Fi Socket</a></div>
     <div class="nav-center">
       <a class="nav-pill nav-pill-primary" href="index.html">教程目录</a>
-      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0001_ESP32_S31_Module_Lite_Board">仓库说明</a>
+      <a class="nav-pill" href="https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board">仓库说明</a>
     </div>
     <div class="nav-next"><span class="sep">—</span></div>
   </div>
 </nav>
-<footer class="page-foot">CX0001 ESP32-S31 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
+<footer class="page-foot">CX0002 WT0132S31-S1 · ESP-IDF v6.1.0 教程（HTML 由 build_html.py 生成）</footer>
 </body>
 </html>
