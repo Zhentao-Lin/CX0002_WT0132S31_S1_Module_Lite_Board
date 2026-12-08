@@ -4,6 +4,10 @@
 
 **CX 产品教程站（总目录）：** [CX_Product_Tutorials](https://zhentao-lin.github.io/CX_Product_Tutorials/) → 产品 **CX0002 WT0132S31-S1 Module Lite**（概述 + 本章外链索引）。
 
+**GitHub 仓库：** [Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board](https://github.com/Zhentao-Lin/CX0002_WT0132S31_S1_Module_Lite_Board)
+
+**购买（国内用户）：** [https://item.taobao.com/item.htm?id=1093752024545&skuId=6147801652066](https://item.taobao.com/item.htm?id=1093752024545&skuId=6147801652066)
+
 ![CX0002 板卡引脚图](06.Picture/Pinout_CX0002.png)
 
 排针编号、电源/地、USB 口与板载 LED / BOOT / WS2812 等外设 GPIO，见上图引脚图（原图：[06.Picture/Pinout_CX0002.png](06.Picture/Pinout_CX0002.png)）。下方 **板级引脚** 表为教程示例中常用的固定引脚。
